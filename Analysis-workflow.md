@@ -16,7 +16,7 @@
     Input: .fastq
     Output:
 
-## Binns
+## Binning
 
 - Metabat (30 minutes, 2 cores).
     Input: .fasta
