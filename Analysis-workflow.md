@@ -12,8 +12,7 @@
 - Megahit (6 hours, 2 cores).
     Input: .fastq
     Output: .fastq
-## QC
-- Quast (45 minutes, 2 cores).
+- QC of assembly Quast (45 minutes, 2 cores).
     Input: .fastq
     Output:
 
@@ -23,8 +22,7 @@
     Input: .fasta
     Output: .fasta
 
-## QC binns
-- CheckM (2 hours, 2 cores).
+- QC binns CheckM (2 hours, 2 cores).
     Input: .fasta
     Output:
 
@@ -33,7 +31,7 @@
 - PhyloPhlan (6 hours, 2 cores)
 
 ## RNA annotation
--Prokka (1 hour, 2 cores)
+- Prokka (1 hour, 2 cores)
 - EggNOGmapper (1 hour, 1 core).
     Input: .fasta
     Output: .gff
