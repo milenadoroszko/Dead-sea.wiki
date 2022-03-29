@@ -41,5 +41,5 @@
     Input: .fasta/fastq
     Output: .sam
 ## Differential Gene Expression between binns
-
-## List the most interesting RNAs
+- DESeq2 locally in R 
+    Output: DGE list between binns
