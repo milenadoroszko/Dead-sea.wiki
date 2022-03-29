@@ -1,18 +1,47 @@
 # Metagenomic analysis of the bacterial species inhabitating dead-zones
 ## Trimming
+- Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
+   Input: .fastq
+   Output: .fastq
+-Trimming QC fastqc (20 minutes, 1 core).
+    Input: .fastq
+    Output: .html
+
 
 ## Assemble contigs
+- Megahit (6 hours, 2 cores).
+    Input: .fastq
+    Output: .fastq
+## QC
+- Quast (45 minutes, 2 cores).
+    Input: .fastq
+    Output:
 
 ## Binns
 
+- Metabat (30 minutes, 2 cores).
+    Input: .fasta
+    Output: .fasta
+
 ## QC binns
+- CheckM (2 hours, 2 cores).
+    Input: .fasta
+    Output:
+
 
 ## Phylogenetic placement
+- PhyloPhlan (6 hours, 2 cores)
 
-## Annotation
+## RNA annotation
+-Prokka (1 hour, 2 cores)
+- EggNOGmapper (1 hour, 1 core).
+    Input: .fasta
+    Output: .gff
 
 ## Map RNA to contigs in the binns
-
+- Mapping RNA to bins with BWA (6 hours, 2 cores) and samtools
+    Input: .fasta/fastq
+    Output: .sam
 ## Differential Gene Expression between binns
 
 ## List the most interesting RNAs
