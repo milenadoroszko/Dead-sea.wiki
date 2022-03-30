@@ -1,4 +1,6 @@
 # Metagenomic analysis of the bacterial species inhabitating dead-zones
+## Metadata table
+-contains information about the sample origin
 ## Trimming
 - Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
    Input: .fastq
