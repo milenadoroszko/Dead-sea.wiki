@@ -1,11 +1,10 @@
 # This project will be performed over the period of 6 weeks according to the analysis workflow below
-![metadata](https://user-images.githubusercontent.com/102239428/162270161-2ff5e4c7-649b-4b98-a209-0f94e167c6cb.jpg)
 
 
 ## Metadata table
 ![metadata](https://user-images.githubusercontent.com/102239428/162270161-2ff5e4c7-649b-4b98-a209-0f94e167c6cb.jpg)
 Table contains information about the sample origin
-## Trimming
+## Trimming (week 1)
 - Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
    Input: .fastq
    Output: .fastq
@@ -14,7 +13,7 @@ Table contains information about the sample origin
     Output: .html
 
 
-## Assemble contigs
+## Assemble contigs (week 2)
 - Megahit (6 hours, 2 cores).
     Input: .fastq
     Output: .fastq
@@ -22,7 +21,7 @@ Table contains information about the sample origin
     Input: .fastq
     Output:
 
-## Binning
+## Binning (week 2 & 3)
 
 - Metabat (30 minutes, 2 cores).
     Input: .fasta
@@ -30,22 +29,23 @@ Table contains information about the sample origin
 
 - QC binns CheckM (2 hours, 2 cores).
     Input: .fasta
-    Output:
+    Output: report files
 
 
-## Phylogenetic placement
+## Phylogenetic placement (week 3)
 - PhyloPhlan (6 hours, 2 cores)
 
-## RNA annotation
+## RNA annotation (week 4)
 - Prokka (1 hour, 2 cores)
 - EggNOGmapper (1 hour, 1 core).
     Input: .fasta
     Output: .gff
 
-## Map RNA to contigs in the binns
+## Map RNA to contigs in the binns (week 5)
 - Mapping RNA to bins with BWA (6 hours, 2 cores) and samtools
     Input: .fasta/fastq
     Output: .sam
-## Differential Gene Expression between binns
+
+## Differential Gene Expression between binns (week 6)
 - DESeq2 locally in R 
     Output: DGE list between binns
