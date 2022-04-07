@@ -1,4 +1,5 @@
-# Metagenomic analysis of the bacterial species inhabitating dead-zones
+# This project will be performed over the period of 6 weeks according to the analysis workflow below
+
 ## Metadata table
 -contains information about the sample origin
 ## Trimming
