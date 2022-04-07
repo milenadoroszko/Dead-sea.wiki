@@ -1,1 +1,1 @@
-Welcome to the Dead-sea wiki!
+This project aims to analyze partial data published in paper titled [Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”](https://journals.asm.org/doi/10.1128/mBio.01017-17) by Thrash et al. (2017).
