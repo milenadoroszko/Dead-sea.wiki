@@ -1,7 +1,10 @@
 # This project will be performed over the period of 6 weeks according to the analysis workflow below
+![metadata](https://user-images.githubusercontent.com/102239428/162270161-2ff5e4c7-649b-4b98-a209-0f94e167c6cb.jpg)
+
 
 ## Metadata table
--contains information about the sample origin
+![metadata](https://user-images.githubusercontent.com/102239428/162270161-2ff5e4c7-649b-4b98-a209-0f94e167c6cb.jpg)
+Table contains information about the sample origin
 ## Trimming
 - Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
    Input: .fastq
