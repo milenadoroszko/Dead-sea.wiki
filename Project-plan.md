@@ -16,12 +16,12 @@ The parameters are always a trade-off between number of sequences and their qual
 - SLIDINGWINDOW:5:30 <- sequences will be scanned with a sliding window of 5nt and quality threshold of 30
 - MINLEN:20 <- the reads below 20nt will be discarded
 
-
-- Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
+### Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
    Input: .fastq
    Output: .fastq
-
--Trimming QC fastqc (20 minutes, 1 core).
+### Quality control after reads processing
+After the sequencing reads have been trimmed it is essential to check how the their quality looks like. If quality is not satisfactory, more strict trimming strategy should be used.  
+### Trimming QC fastqc (20 minutes, 1 core).
     Input: .fastq
     Output: .html
 
