@@ -27,9 +27,12 @@ After the sequencing reads have been trimmed it is essential to check how the th
 
 
 ## Assemble contigs (week 2)
+Assembly of the contigs should be done using a software that considers the length of reads as well as type of input data. They use different algoritms to estimate which the contig overlap that allows for trustworthy assembly. For complex metagenome analysis of Illumina sequencing, Megahit is a leading software, therefore, we will use it in this analysis. 
+
 - Megahit (6 hours, 2 cores).
     Input: .fastq
     Output: .fastq
+### After the assembly is completed we need to check it's quality. Important parameters to look at are
 - QC of assembly Quast (45 minutes, 2 cores).
     Input: .fastq
     Output:
