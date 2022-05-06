@@ -4,10 +4,23 @@
 ## Metadata table
 ![metadata](https://user-images.githubusercontent.com/102239428/162270161-2ff5e4c7-649b-4b98-a209-0f94e167c6cb.jpg)
 Table contains information about the sample origin
-## Trimming (week 1)
+## Reads processing (week 1)
+
+The short-read Illumina sequencing reads come with an abundance of sequencing adapters (that were needed for initiation of sequencing). Therefore, the natural first step is to remove them (trim) together with low quality reads. Trimming of the sequences is a time and resource consuming step. In this exercise we deal with DNA and RNA sequencing. DNA sequences are delivered timmed, whereas RNA sequences are the assignment to complete. 
+The parameters are always a trade-off between number of sequences and their quality. Set parameters for RNA trimming:
+### Trimming of the adapters:
+- ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 <- adapters specified in this file will be removed from the sequences
+###Removing low quality sequences
+- LEADING:3 <- Remove leading low quality (below 3)
+- TRAILING:20 <- Remove trailing low quality or N bases (below 20)
+- SLIDINGWINDOW:5:30 <- sequences will be scanned with a sliding window of 5nt and quality threshold of 30
+- MINLEN:20 <- the reads below 20nt will be discarded
+
+
 - Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
    Input: .fastq
    Output: .fastq
+
 -Trimming QC fastqc (20 minutes, 1 core).
     Input: .fastq
     Output: .html
