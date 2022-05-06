@@ -10,7 +10,7 @@ The short-read Illumina sequencing reads come with an abundance of sequencing ad
 The parameters are always a trade-off between number of sequences and their quality. Set parameters for RNA trimming:
 ### Trimming of the adapters:
 - ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 <- adapters specified in this file will be removed from the sequences
-###Removing low quality sequences
+### Removing low quality sequences
 - LEADING:3 <- Remove leading low quality (below 3)
 - TRAILING:20 <- Remove trailing low quality or N bases (below 20)
 - SLIDINGWINDOW:5:30 <- sequences will be scanned with a sliding window of 5nt and quality threshold of 30
