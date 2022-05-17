@@ -1,24 +1,4 @@
 # RNA trimming
-Quality control after trimming of RNA sequences shown a good per base quality (A) with good quality score distribution (B). We tried different parameters but the current one (LEADING:3 TRAILING:10 SLIDINGWINDOW:5:20 MINLEN:36) seemed to be a good consensus between removing bad quality reads and retaining maximum data. On average, sequences were 97-102bp long (C) and adaptors have been removed succesfully (D).
-
-
-A.
-
-![RNA trimming QC1](https://user-images.githubusercontent.com/102239428/162273442-bd194e49-2417-4c7f-910e-3a866e164a16.jpg)
-
-B.
-
-![RNA trimming QC3](https://user-images.githubusercontent.com/102239428/162274941-e47ea11d-a17d-4ad0-96ec-8ff4a9adedd3.jpg)
-
-C.
-
-![RNA trimming QC4](https://user-images.githubusercontent.com/102239428/162274977-b1d20e80-bc4b-4dd4-b133-94d698324a36.jpg)
-
-D.
-
-![RNA trimming QC5](https://user-images.githubusercontent.com/102239428/162275172-d1a85e63-8ba7-4df6-8e8f-a3e53b82319f.jpg)
-
-#
 The short-read Illumina sequencing reads come with an abundance of sequencing adapters (that were needed for initiation of sequencing). Therefore, the natural first step is to remove them (trim) together with low quality reads. Trimming of the sequences is a time and resource consuming step. In this exercise we deal with DNA and RNA sequencing. DNA sequences are delivered timmed, whereas RNA sequences are the assignment to complete. 
 The parameters are always a trade-off between number of sequences and their quality.
 ### Trimming of the adapters:
@@ -29,34 +9,30 @@ The parameters are always a trade-off between number of sequences and their qual
 - SLIDINGWINDOW:5:20 <- sequences will be scanned with a sliding window of 5nt and quality threshold of 20
 - MINLEN:36 <- the reads below 36nt will be discarded
 
-### Trimming RNA with Trimmomatic (~15 minutes, 2 cores);
-   Input: .fastq
-   Output: .fastq
-### Quality control after reads processing
-After the sequencing reads have been trimmed it is essential to check how the their quality looks like. If quality is not satisfactory, more strict trimming strategy should be used.  
-### Trimming QC fastqc (20 minutes, 1 core).
-    Input: .fastq
-    Output: .html
+Quality control after trimming of RNA sequences shown a good per base quality with good quality score distribution. We tried different parameters but the current one (LEADING:3 TRAILING:10 SLIDINGWINDOW:5:20 MINLEN:36) seemed to be a good consensus between removing bad quality reads and retaining maximum data. On average, sequences were 97-102bp long and adaptors have been removed succesfully.
 
+![Publication1](https://user-images.githubusercontent.com/102239428/168869058-a7505e18-c9a0-41ae-8e9b-06081a3dda4c.jpg)
 
-## Assemble contigs (week 2)
-Assembly of the contigs should be done using a software that considers the length of reads as well as type of input data. They use different algoritms to estimate which the contig overlap that allows for trustworthy assembly. For complex metagenome analysis of Illumina sequencing, Megahit is a leading software, therefore, we will use it in this analysis. 
+As a result of trimming, we discarded 40% f reads dor sample SRR4342137 and 46% for sample SRR4342139.
+![trimming table](https://user-images.githubusercontent.com/102239428/168869555-01ff4cbe-488f-49b7-affa-36ef370d4426.jpg)
 
-- Megahit (6 hours, 2 cores).
-    Input: .fastq
-    Output: .fastq
+# Assemble contigs 
+## Assembly of the contigs should be done using a software that considers the length of reads as well as type of input data. They use different algoritms to estimate which the contig overlap that allows for trustworthy assembly. For complex metagenome analysis of Illumina sequencing, Megahit is a leading software, therefore, we will use it in this analysis. 
+Megahit produced no plots however it outputs log file consisting information about the run. In the runs we obtained
+- SRR4342129 -> 440793 contigs, total 339514600 bp, min 200 bp, max 107401 bp, avg 770 bp, N50 891 bp
+- SRR4342133 -> 393170 contigs, total 316556492 bp, min 200 bp, max 343433 bp, avg 805 bp, N50 946 bp
 
-To think about:
-- What information can you get from the plots and reports given by the assembler (if
-you get any)?
-- What intermediate steps generate informative output about the assembly?
-- How many contigs do you expect? How many do you obtain?
 - What is the difference between a ‘contig’ and a ‘unitig’?
+contig is a stretch of DNA sequence that is assembed from overlapping reads. Unitigs are type of contigs. They are characterized by a high confidence (=correctly assembled contig).
 - What is the difference between a ‘contig’ and a ‘scaffold’?
+Scaffold is a (maximum) set of contigs that are connected together. 
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
+k-mers refer to the nucleotide sequence lenght. The choice of k-mers depends on the purpose. If one wants to reconstruct a genome high k-mers will be favourable, however, they will require more memory usage. 
 - Some assemblers can include a read-correction step before doing the assembly.
 What is this step doing?
+--> It's making sure that no error in reading sequence have been made 
+
 - How different do different assemblers perform for the same data?
 - Can you see any other letter apart from AGTC in your assembly? If so, what are
 those?
