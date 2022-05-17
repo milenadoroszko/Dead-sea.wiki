@@ -17,13 +17,14 @@ As a result of trimming, we discarded 40% f reads dor sample SRR4342137 and 46% 
 ![trimming table](https://user-images.githubusercontent.com/102239428/168869555-01ff4cbe-488f-49b7-affa-36ef370d4426.jpg)
 
 # Assemble contigs 
-## Assembly of the contigs should be done using a software that considers the length of reads as well as type of input data. They use different algoritms to estimate which the contig overlap that allows for trustworthy assembly. For complex metagenome analysis of Illumina sequencing, Megahit is a leading software, therefore, we will use it in this analysis. 
+### Assembly of the contigs should be done using a software that considers the length of reads as well as type of input data. They use different algoritms to estimate which the contig overlap that allows for trustworthy assembly. For complex metagenome analysis of Illumina sequencing, Megahit is a leading software, therefore, we will use it in this analysis. 
+
 Megahit produced no plots however it outputs log file consisting information about the run. In the runs we obtained
 - SRR4342129 -> 440793 contigs, total 339514600 bp, min 200 bp, max 107401 bp, avg 770 bp, N50 891 bp
 - SRR4342133 -> 393170 contigs, total 316556492 bp, min 200 bp, max 343433 bp, avg 805 bp, N50 946 bp
-
-- What is the difference between a ‘contig’ and a ‘unitig’?
-contig is a stretch of DNA sequence that is assembed from overlapping reads. Unitigs are type of contigs. They are characterized by a high confidence (=correctly assembled contig).
+### Ramaining questions from the SM 
+### What is the difference between a ‘contig’ and a ‘unitig’?
+- contig is a stretch of DNA sequence that is assembed from overlapping reads. Unitigs are type of contigs. They are characterized by a high confidence (=correctly assembled contig).
 - What is the difference between a ‘contig’ and a ‘scaffold’?
 Scaffold is a (maximum) set of contigs that are connected together. 
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
