@@ -23,20 +23,21 @@ Megahit produced no plots however it outputs log file consisting information abo
 - SRR4342129 -> 440793 contigs, total 339514600 bp, min 200 bp, max 107401 bp, avg 770 bp, N50 891 bp
 - SRR4342133 -> 393170 contigs, total 316556492 bp, min 200 bp, max 343433 bp, avg 805 bp, N50 946 bp
 ### Ramaining questions from the SM 
-### What is the difference between a ‘contig’ and a ‘unitig’?
+1. What is the difference between a ‘contig’ and a ‘unitig’?
 - contig is a stretch of DNA sequence that is assembed from overlapping reads. Unitigs are type of contigs. They are characterized by a high confidence (=correctly assembled contig).
-- What is the difference between a ‘contig’ and a ‘scaffold’?
-Scaffold is a (maximum) set of contigs that are connected together. 
-- What are the k-mers? What k-mer(s) should you use? What are the problems and
+2. What is the difference between a ‘contig’ and a ‘scaffold’?
+- Scaffold is a (maximum) set of contigs that are connected together. 
+3. What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
-k-mers refer to the nucleotide sequence lenght. The choice of k-mers depends on the purpose. If one wants to reconstruct a genome high k-mers will be favourable, however, they will require more memory usage. 
-- Some assemblers can include a read-correction step before doing the assembly.
+- k-mers refer to the nucleotide sequence lenght. The choice of k-mers depends on the purpose. If one wants to reconstruct a genome high k-mers will be favourable, however, they will require more memory usage. 
+4. Some assemblers can include a read-correction step before doing the assembly.
 What is this step doing?
---> It's making sure that no error in reading sequence have been made 
-
-- How different do different assemblers perform for the same data?
-- Can you see any other letter apart from AGTC in your assembly? If so, what are
+- It's making sure that no error in reading sequence have been made 
+5. How different do different assemblers perform for the same data?
+- 
+6. Can you see any other letter apart from AGTC in your assembly? If so, what are
 those?
+- 
 ### After the assembly is completed we need to check it's quality. Important parameters to look at are 
 - QC of assembly Quast (45 minutes, 2 cores).
     Input: .fastq
