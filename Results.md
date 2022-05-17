@@ -34,14 +34,12 @@ benefits of choosing a small kmer? And a big k-mer?
 What is this step doing?
 - It's making sure that no error in reading sequence have been made 
 5. How different do different assemblers perform for the same data?
-- 
+- Different assemblers use different strategies to assemble the genome thus they may be more or less suitable. E.g. assembler doing de novo assembly woul be a waste of resources for a model organism that has a reference sequence already.
 6. Can you see any other letter apart from AGTC in your assembly? If so, what are
 those?
-- 
+- No, there are no other letters.
 ### After the assembly is completed we need to check it's quality. Important parameters to look at are 
-- QC of assembly Quast (45 minutes, 2 cores).
-    Input: .fastq
-    Output:
+
 To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
@@ -57,9 +55,6 @@ map back to the reference genomes.
 ## Binning (week 2 & 3)
 Since we're dealing with metagenome analysis the contigs belong to different organisms. Binning is used to sort different contigs into bins which should represent different organisms (bin = organism). For this we will use Metabat software that automatically bins contigs on the basis of empirical probabilistic distances of genome abundance and as well as tetranucleotide frequency. Tetranucleotide frequency is a parameter based on the fact that different organisms have different frequencies of G A T C in their genome. 
 
-- Metabat (30 minutes, 2 cores).
-    Input: .fasta
-    Output: .fasta
 To think about:
 - Metabat uses information about the contig coverage and tetranucleotide frequency
 to classify contigs into bins. What are they? Why are they suitable features to use?
